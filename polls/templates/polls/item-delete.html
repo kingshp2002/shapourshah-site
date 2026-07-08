@@ -1,0 +1,11 @@
+{% extends 'polls/base.html' %}
+{% block body %}
+    
+<div class="container">
+    <form method="POST">
+        {% csrf_token %}
+        <h1 class="text-black">Are you sure you want to delete <h1 class="text-danger">{{ item.item_name }} ?</h1></h1>
+        <button type="submit" class="btn btn-primary">Configrm</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,23 +1,24 @@
 {% extends 'polls/base.html' %}
-    {% block body %}
-        {% for item in item_list %}
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3 offset-md-3">
-                    <img src="{{ item.item_image }}" class="card" height="150px" />
-                </div>
-                <div class="col-md-4">
-                    <h3>{{ item.item_name }}</h3>
-                    <h5>{{ item.item_desc }}</h5>
-                    <h6>{{ item.item_price }}$</h6>
-                    <h6 class="text-info">{{ item.user_name }}</h6>
-                </div>
-                <div class="col-md-2">
-                    <a href="{% url 'polls:detail' item.id %}" class="btn btn-success">Detail</a>
-                </div>
+{% block title %}منوی غذا{% endblock %}
+{% block body %}
+<h2 class="mb-4">منوی غذا</h2>
+{% if not item_list %}
+    <div class="alert alert-info">هنوز آیتمی ثبت نشده است.</div>
+{% endif %}
+<div class="row g-4">
+    {% for item in item_list %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ item.item_image }}" class="card-img-top" alt="{{ item.item_name }}" style="height: 180px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">{{ item.item_name }}</h5>
+                <p class="card-text text-muted">{{ item.item_desc }}</p>
+                <p class="fw-bold">{{ item.item_price }} تومان</p>
+                <p class="small text-info">ثبت‌کننده: {{ item.user_name }}</p>
+                <a href="{% url 'polls:detail' item.id %}" class="btn btn-success btn-sm">جزئیات</a>
             </div>
         </div>
-        {% endfor %}
-    {% endblock %}
-
-
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

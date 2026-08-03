@@ -1,11 +1,18 @@
 {% extends 'polls/base.html' %}
+{% block title %}حذف {{ item.item_name }}{% endblock %}
 {% block body %}
-    
-<div class="container">
-    <form method="POST">
-        {% csrf_token %}
-        <h1 class="text-black">Are you sure you want to delete <h1 class="text-danger">{{ item.item_name }} ?</h1></h1>
-        <button type="submit" class="btn btn-primary">Configrm</button>
-    </form>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <h3 class="text-danger mb-3">آیا از حذف «{{ item.item_name }}» مطمئن هستید؟</h3>
+                <form method="POST" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+                    <a href="{% url 'polls:detail' item.id %}" class="btn btn-secondary">انصراف</a>
+                </form>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

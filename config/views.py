@@ -1,10 +1,9 @@
-from django.shortcuts import render , HttpResponse
+from django.shortcuts import render
+
 
 def home(request):
-    # return HttpResponse('hi boy.')
-    return render(request , "home.html")
+    return render(request, "home.html")
 
 
 def about(request):
-    # return HttpResponse('I am boy.')
-    return render(request , "about.html")
+    return render(request, "about.html")

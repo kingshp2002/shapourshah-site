@@ -1,12 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shapourshah</title>
-</head>
-<body>
-    <h1>hi Shapy.</h1>
-    <p>Loding...</p>
-</body>
-</html>
+{% extends 'polls/base.html' %}
+{% block title %}شاپورشاه | خانه{% endblock %}
+{% block body %}
+<section class="text-center py-5">
+    <h1 class="display-4 fw-bold mb-3">سلام، من شاپورشاه هستم</h1>
+    <p class="lead text-muted mb-4">
+        به وب‌سایت شخصی من خوش آمدید. اینجا می‌توانید درباره من بخوانید و منوی غذاهای من را ببینید.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="{% url 'about' %}" class="btn btn-primary btn-lg">درباره من</a>
+        <a href="{% url 'polls:index' %}" class="btn btn-outline-dark btn-lg">منوی غذا</a>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'register' %}" class="btn btn-success btn-lg">ثبت‌نام</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">پروفایل شخصی</h5>
+                <p class="card-text">ثبت‌نام کنید و پروفایل خود را بسازید.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">منوی غذا</h5>
+                <p class="card-text">لیست غذاها را ببینید و آیتم جدید اضافه کنید.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">مدیریت آسان</h5>
+                <p class="card-text">آیتم‌های خود را ویرایش یا حذف کنید.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+>>>>>>> 69351bf (V0.0.0)

@@ -1,13 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shapourshah</title>
-</head>
-<body>
-    <h1>hi Shapy.</h1>
-    <h1>about.</h1>
-    <p>I am Iore man.</p>
-</body>
-</html>
+{% extends 'polls/base.html' %}
+{% block title %}شاپورشاه | درباره من{% endblock %}
+{% block body %}
+<div class="row align-items-center">
+    <div class="col-md-5 text-center mb-4 mb-md-0">
+        <img src="/pictuers/profilepic.jpg" alt="شاپورشاه" class="img-fluid rounded-circle shadow" style="max-height: 320px;">
+    </div>
+    <div class="col-md-7">
+        <h1 class="mb-3">درباره شاپورشاه</h1>
+        <p class="lead">
+            من یک توسعه‌دهنده وب هستم و این سایت برای معرفی شخصی و نمایش منوی غذاها ساخته شده است.
+        </p>
+        <p>
+            در بخش منوی غذا می‌توانید آیتم‌های مختلف را ببینید، جزئیات هر کدام را بررسی کنید
+            و پس از ورود به حساب کاربری، آیتم جدید اضافه یا ویرایش کنید.
+        </p>
+        <a href="{% url 'polls:index' %}" class="btn btn-primary">مشاهده منوی غذا</a>
+    </div>
+</div>
+{% endblock %}

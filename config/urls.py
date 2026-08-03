@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path , include
 from . import views
 from users import views as users_views
+from users.forms import LoginForm
 from django.contrib.auth import views as authenticate_views
 from django.conf import settings
 from django.conf.urls.static import static
@@ -25,11 +26,11 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('polls/', include('polls.urls')),
     path('admin/', admin.site.urls),
-    path('about/', views.about),
-    path('', views.home),
+    path('about/', views.about, name='about'),
+    path('', views.home, name='home'),
     path('register/',users_views.register, name='register'),
-    path('login/',authenticate_views.LoginView.as_view(template_name='user/login.html'), name='login'),
-    path('logout/',authenticate_views.LogoutView.as_view(template_name='user/logout.html', next_page='polls:index'), name='logout'),
+    path('login/', authenticate_views.LoginView.as_view(template_name='user/login.html', authentication_form=LoginForm), name='login'),
+    path('logout/', authenticate_views.LogoutView.as_view(template_name='user/logout.html', next_page='home'), name='logout'),
     path('profile/',users_views.profilepage,name='profile'),
 ]
 urlpatterns += static(settings.MEDIA_URL, document_root= settings.MEDIA_ROOT)

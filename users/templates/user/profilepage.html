@@ -1,7 +1,23 @@
 {% extends 'polls/base.html' %}
+{% block title %}پروفایل {{ user.username }}{% endblock %}
 {% block body %}
-<div class="container bg-dark" >
-    <h1 class="text-light">{{ user.username }}</h1>
-    <img class="img-fluid img-thumbnail" src="{{ user.profile.image.url }}" alt="image_profile" height="300px">
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="mb-3">{{ user.username }}</h1>
+                {% if user.profile.image %}
+                    <img class="img-fluid rounded-circle mb-3" src="{{ user.profile.image.url }}" alt="تصویر پروفایل" style="max-height: 260px;">
+                {% else %}
+                    <img class="img-fluid rounded-circle mb-3" src="/pictuers/profilepic.jpg" alt="تصویر پیش‌فرض" style="max-height: 260px;">
+                {% endif %}
+                {% if user.profile.location %}
+                    <p class="text-muted">موقعیت: {{ user.profile.location }}</p>
+                {% endif %}
+                <p class="text-muted">{{ user.email }}</p>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}
+

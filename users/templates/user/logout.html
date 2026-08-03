@@ -1,6 +1,9 @@
 {% extends 'polls/base.html' %}
+{% block title %}خروج{% endblock %}
 {% block body %}
-<div class="container">
-    <h1 class="text-info">You have been logged out.</h1>
+<div class="text-center py-5">
+    <h2 class="text-success mb-3">با موفقیت خارج شدید.</h2>
+    <a href="{% url 'home' %}" class="btn btn-primary">بازگشت به خانه</a>
 </div>
 {% endblock %}
+
